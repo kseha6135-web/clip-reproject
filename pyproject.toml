@@ -1,10 +1,17 @@
 [tool.ruff]
 line-length = 100
 target-version = "py312"
-extend-exclude = ["test", "resources.py", "i18n", "help"]
-
+extend-exclude = ["help", "test"]
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B"]
-
 [tool.ruff.format]
 quote-style = "double"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.coverage.run]
+# Файлы плагина находятся непосредственно в корне репозитория.
+source = ["."]
+omit = ["*/resources.py", "*/__init__.py", "*/tests/*", "*/test/*", "*/scripts/*", "*/help/*", "*/i18n/*"]
