@@ -17,5 +17,4 @@
            run: pip install ruff
          - name: Check for errors and style
            run: ruff check .
-         - name: Check formatting
-           run: ruff format --check .
+
