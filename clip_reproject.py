@@ -231,3 +231,4 @@ class ClipReproject:
                 # Сообщение об ошибке
                 QgsMessageLog.logMessage(f"Произошла ошибка: {str(e)}", 'MyPlugin')
                 self.iface.messageBar().pushMessage("Ошибка", f"Сбой обработки: {str(e)}", level=2)
+             
