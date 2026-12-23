@@ -1,47 +1,17 @@
-# This file contains metadata for your plugin.
-
-# This file should be included when you package your plugin.# Mandatory items:
-
 [general]
-name=Clip Reproject
-qgisMinimumVersion=3.0
-description=Обрезка и преобразование векторных данных
-version=0.1
-author=A
-email=A
-
-about=Provide a brief description of the plugin and its purpose.
-
-tracker=https://example.com
-repository=https://example.com
-# End of mandatory metadata
-
-# Recommended items:
-
-hasProcessingProvider=no
-# Uncomment the following line and add your changelog:
-# changelog=
-
-# Tags are comma separated with spaces allowed
-tags=python
-
-homepage=
-category=Plugins
+name=Clip & Reproject OSM
+qgisMinimumVersion=3.28
+description=Обрезка слоев OSM по административной границе и перепроецирование в ГСК-2011
+about=Плагин выполняет пакетную обрезку векторных слоев OpenStreetMap по полигону административного деления и перепроецирует результат в указанную зону системы координат ГСК-2011. Поддерживает форматы SHP и GPKG, валидацию входных данных, прогресс-бар обработки и отображение результатов на карте.
+version=1.0.0
+author=Ксения
+email=student@example.com
+tracker=https://github.com/kseha6135-web/clip-reproject/issues
+repository=https://github.com/kseha6135-web/clip-reproject
+homepage=https://github.com/kseha6135-web/clip-reproject#readme
+tags=osm,clip,reproject,gsk-2011,geofabrik,qgis-plugin
+category=Vector
 icon=icon.png
-# experimental flag
-experimental=True
-
-# deprecated flag (applies to the whole plugin, not just a single version)
+experimental=False
 deprecated=False
-
-# Since QGIS 3.8, a comma separated list of plugins to be installed
-# (or upgraded) can be specified.
-# Check the documentation for more information.
-# plugin_dependencies=
-
-Category of the plugin: Raster, Vector, Database or Web
-# category=
-
-# If the plugin can run on QGIS Server.
-server=False
-
+hasProcessingProvider=no
