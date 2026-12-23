@@ -49,3 +49,48 @@ Windows: найдите папку профиля через «Настройк�
 9. В папке результата появятся `clipped_*.shp` и `reprojected_*.shp`.
 
 ## Структура проекта
+
+```text
+clip_reproject/
+├── __init__.py                       # Точка входа QGIS
+├── clip_reproject.py                 # Подключение, запуск, сообщения
+├── clip_reproject_dialog.py          # Управление диалогом и валидация формы
+├── clip_reproject_dialog_base.ui     # Форма Qt Designer
+├── processor.py                     # Параметры и геообработка
+├── validation.py                    # Проверки входных данных
+├── metadata.txt                     # Метаданные плагина
+├── icon.png                         # Значок
+├── tests/                           # Модульные тесты и моки
+├── scripts/build_zip.py             # Сборка установочного архива
+├── .github/workflows/main.yaml      # Ruff → pytest → ZIP
+├── requirements-dev.txt             # Зависимости разработки
+├── pyproject.toml                   # Настройки линтера, тестов и покрытия
+├── docs/interface.png               # Скриншот
+├── LICENSE                          # Текст GPL версии 2
+└── README.md                        # Руководство пользователя
+```
+
+## Проверки и сборка
+
+В корне репозитория, вне QGIS:
+
+```bash
+python -m pip install -r requirements-dev.txt
+ruff check .
+ruff format --check .
+python -m pytest --cov --cov-report=term-missing --cov-report=html --cov-fail-under=70
+python scripts/build_zip.py
+```
+
+Модульные тесты подменяют объекты QGIS и проверяют логику, последовательность алгоритмов и обработку ошибок, но не вычисляют реальные геометрии. Для интеграционной проверки установите ZIP в QGIS и запустите обработку настоящих SHP. HTML-отчет покрытия сохраняется в `htmlcov/`, архив — в `dist/`.
+
+GitHub Actions выполняет линтер, тестирование с порогом 70% и сборку архива при push и pull request. Артефакты: `coverage-report`, `plugin-zip`.
+
+## Лицензия
+
+GPL-2.0-or-later: сохранена лицензия исходного шаблона Plugin Builder, указанная в `__init__.py`. Текст лицензии версии 2 находится в `LICENSE`.
+
+## Контакты
+
+Репозиторий и сообщения об ошибках: <https://github.com/lauracraft/clip_reproject/issues>.
+Перед публикацией в официальном каталоге QGIS замените учебный email в `metadata.txt` на действительный публичный контакт автора.
